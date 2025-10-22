@@ -244,12 +244,12 @@
       });
 
       const data = await res.json();
-      appendMessage('assistant', data.reply);
+      const replyText = data.reply ?? data.message ?? 'Sorry, I couldn’t respond this time.';
+      appendMessage('assistant', replyText);
       if (!currentConversationId) {
         currentConversationId = data.conversation_id;
       }
 
-      // 🔹 Smart title update after user sends >= 2 messages
       if (userMessageCount === 2) {
         await fetch(`/api/conversations/${currentConversationId}`, {
           method: 'PUT',
